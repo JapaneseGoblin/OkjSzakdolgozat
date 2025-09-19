@@ -1,0 +1,71 @@
+CREATE DATABASE servicemanager
+CHARACTER SET utf8
+COLLATE utf8_hungarian_ci
+
+CREATE TABLE Client ( 
+client_id varchar(36) PRIMARY KEY, 
+name varchar(255), 
+email varchar(255),
+phone varchar(255),
+deleted boolean
+);
+
+CREATE TABLE Auto ( 
+auto_id varchar(36) PRIMARY KEY, 
+client_id varchar(36), 
+registration_number varchar(255),    
+brand varchar(255),    
+model varchar(255),
+deleted boolean,       
+FOREIGN KEY (client_id) REFERENCES Client(client_id)
+) Engine=InnoDB;
+
+CREATE TABLE User ( 
+user_id varchar(36) PRIMARY KEY, 
+name varchar(255), 
+email varchar(255),
+phone varchar(255),
+password varchar(255),
+type varchar(1)
+);
+
+CREATE TABLE Failure ( 
+failure_id varchar(36) PRIMARY KEY, 
+user_id varchar(36), 
+auto_id varchar(36),
+failure text,   
+deleted boolean,     
+FOREIGN KEY (user_id) REFERENCES User(user_id),
+FOREIGN KEY (auto_id) REFERENCES Auto(auto_id)
+) Engine=InnoDB;
+
+CREATE TABLE Setting (
+settings_id varchar(36) PRIMARY KEY, 
+user_id varchar(36),
+languages boolean,
+theme boolean,
+font_size boolean,
+FOREIGN KEY (user_id) REFERENCES User(user_id)
+) Engine=InnoDB;
+
+
+
+languages:
+	0 	 - Hungarian
+	1    - English
+theme:
+	0 	 - Light
+	1    - Dark
+font_size:
+	null - Small
+	0 	 - Normal
+	1    - Large
+	
+- settingek megírása
+	+ theme 
+	-language
+	-font size
+- modellek átírás (szopás lesz)
+- delete flag virtuális csak admin
+- ondelete restrict
+- szerlőknek kész

@@ -1,0 +1,19 @@
+https://www.youtube.com/watch?v=6Ys7M-WoHdI
+
+<Application x:Class="ServiceManager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ServiceManager"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             StartupUri="Admin_MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:CustomColorTheme BaseTheme="Dark" PrimaryColor="#06999F" SecondaryColor="#06999F"/>
+                <materialDesign:CustomColorTheme BaseTheme="Light" PrimaryColor="#06999F" SecondaryColor="#06999F"/>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

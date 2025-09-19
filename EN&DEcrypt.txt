@@ -1,0 +1,55 @@
+public static byte[] EncryptStringToBytes_Aes(string plainText, string password)
+        {
+            byte[] encrypted;
+            byte[] salt = Encoding.ASCII.GetBytes("salt");
+            int blockSize = 16;  // AES block size is 128-bits (16 bytes)
+
+            using (Aes aes = Aes.Create())
+            {
+                Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt);
+                aes.Key = key.GetBytes(aes.KeySize / 8);
+                aes.IV = key.GetBytes(aes.BlockSize / 8);
+
+                // Add padding to the plaintext
+                byte[] plainTextBytes = Encoding.UTF8.GetBytes(plainText);
+                int paddingLength = blockSize - (plainTextBytes.Length % blockSize);
+                byte[] plainTextWithPadding = new byte[plainTextBytes.Length + paddingLength];
+                Array.Copy(plainTextBytes, plainTextWithPadding, plainTextBytes.Length);
+
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    using (CryptoStream cs = new CryptoStream(ms, aes.CreateEncryptor(), CryptoStreamMode.Write))
+                    {
+                        cs.Write(plainTextWithPadding, 0, plainTextWithPadding.Length);
+                        cs.FlushFinalBlock();
+                        encrypted = ms.ToArray();
+                    }
+                }
+            }
+            return encrypted;
+        }
+
+        public static string DecryptStringFromBytes_Aes(byte[] cipherText, string password)
+        {
+            string plaintext = null;
+            byte[] salt = Encoding.ASCII.GetBytes("salt");
+            int blockSize = 16;  // AES block size is 128-bits (16 bytes)
+
+            using (Aes aes = Aes.Create())
+            {
+                Rfc2898DeriveBytes key = new Rfc2898DeriveBytes(password, salt);
+                aes.Key = key.GetBytes(aes.KeySize / 8);
+                aes.IV = key.GetBytes(aes.BlockSize / 8);
+
+                using (MemoryStream ms = new MemoryStream(cipherText))
+                {
+                    using (CryptoStream cs = new CryptoStream(ms, aes.CreateDecryptor(), CryptoStreamMode.Read))
+                    {
+                        byte[] decrypted = new byte[cipherText.Length];
+                        int decryptedByteCount = cs.Read(decrypted, 0, decrypted.Length);
+                        plaintext = Encoding.UTF8.GetString(decrypted, 0, decryptedByteCount);
+                    }
+                }
+            }
+            return plaintext;
+        }
